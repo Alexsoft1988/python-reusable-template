@@ -17,14 +17,12 @@ on:
         required: false
         type: string
         default: '.' # Por defecto, el directorio raíz del repositorio
-      registry-username:
-        description: 'Nombre de usuario para el registro de Docker (ej. Docker Hub, GHCR)'
-        required: true
-        type: string
-
     secrets:
       REGISTRY_TOKEN:
         description: 'Token o contraseña para el registro de Docker'
+        required: true
+      REGISTRY_NAME:
+        description: 'Nombre de usuario para el registro de Docker (ej. Docker Hub, GHCR)'
         required: true
 
 jobs:
@@ -39,11 +37,11 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
       - name: Login to Dockerhub
-        run: echo "${{ inputs.registry-username  }}" | docker login -u "${{ inputs.registry-username }}" --password-stdin
+       run: echo "${{ secrets.REGISTRY_TOKEN }}" | docker login -u "${{ secrets.REGISTRY_NAME }}" --password-stdin
 
       - name: Set Image Name
         id: vars
-        run: echo "IMAGE_NAME=${{ inputs.registry-username }}/$(basename ${{ github.repository}})" > "$GITHUB_ENV"
+        run: echo "IMAGE_NAME=${{ secrets.REGISTRY_NAME }}/$(basename ${{ github.repository}})" > "$GITHUB_ENV"
 
       - name: Build The Docker Image
         run: docker build -t $IMAGE_NAME:latest ${{ inputs.dockerfile-path }}
