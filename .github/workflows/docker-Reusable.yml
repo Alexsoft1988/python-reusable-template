@@ -17,6 +17,9 @@ on:
         required: false
         type: string
         default: '.' # Por defecto, el directorio raíz del repositorio
+      servidor-runner:
+        required: true
+        type: string
     secrets:
       REGISTRY_TOKEN:
         description: 'Token o contraseña para el registro de Docker'
@@ -28,7 +31,7 @@ on:
 jobs:
   docker-build-push:
       
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.servidor-runner }}
 
     steps:
       - name: Checkout code
