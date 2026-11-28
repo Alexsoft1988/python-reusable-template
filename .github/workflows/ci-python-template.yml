@@ -18,10 +18,13 @@ on:
       archivo-compilado:
         required: true
         type: string
+      servidor-runner:
+        required: true
+        type: string
         
 jobs:
   ci-test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.servidor-runner }}
 
     steps:
       - name: Checkout code
