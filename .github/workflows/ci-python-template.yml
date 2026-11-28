@@ -20,7 +20,7 @@ on:
         type: string
         
 jobs:
-  build:
+  ci-test:
     runs-on: ubuntu-latest
 
     steps:
